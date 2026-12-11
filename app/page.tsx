@@ -52,11 +52,16 @@ export default function Home(){
         <BookingLink className="button" ctaLocation="hero">Book a Call</BookingLink>
         <a className="button button-ghost" href="#leak-check">Check your numbers <span aria-hidden>↓</span></a>
       </div>
+      <p className="hero-audit"><TrackedLink href={links.upworkAudit} event="upwork_click" details={{cta_location:"hero_audit",link_text:"Or start with an audit on Upwork"}} target="_blank" rel="noopener">Or start with an audit on Upwork <span aria-hidden>→</span></TrackedLink></p>
       <ul className="hero-proof" aria-label="Professional credentials">{[["9+","years in paid media"],["$5M+","ad spend managed"],["50+","accounts managed"],["3","markets: U.S., MENA, AU"]].map(([a,b])=><li key={b}><strong>{a}</strong><span>{b}</span></li>)}</ul>
       <p className="hero-alt">Prefer a platform? <TrackedLink href={links.upwork} event="upwork_click" details={{cta_location:"hero",link_text:"Hire me on Upwork"}} target="_blank" rel="noopener noreferrer">Hire me on Upwork ↗</TrackedLink> <i/> <TrackedLink href={links.linkedin} event="linkedin_click" details={{cta_location:"hero",link_text:"LinkedIn"}} target="_blank" rel="noopener noreferrer">LinkedIn ↗</TrackedLink></p>
     </div>
     <div className="portrait-stage"><Image className="portrait-cutout" src="/images/jahangir-cutout-2026.webp" alt="Jahangir Ahmed, PPC and Google Ads specialist" width={1086} height={1357} priority sizes="(max-width: 900px) 100vw, 44vw"/><IntroVideo/><ProofCard/></div>
   </section>
+  <aside className="audit-strip" aria-label="Upwork audit offer"><div className="container"><div className="audit-strip-inner">
+    <p><strong>Not sure where your ad budget is leaking?</strong> <span>Get a Google &amp; Meta Ads profit leak audit with a 30-day fix plan. Fixed price, paid safely through Upwork.</span></p>
+    <TrackedLink className="button" href={links.upworkAudit} event="upwork_click" details={{cta_location:"audit_strip",link_text:"Book the audit on Upwork"}} target="_blank" rel="noopener">Book the audit on Upwork <span aria-hidden>↗</span></TrackedLink>
+  </div></div></aside>
   <section className="path-band" aria-label="Choose your business type"><div className="container"><PathPicker/></div></section>
 
   <section className="section leak-section" id="leak-check"><div className="container">
@@ -111,6 +116,17 @@ export default function Home(){
   <section className="section insights-row" id="insights"><div className="container">
     <div className="section-top"><div><Kicker>Latest from Insights</Kicker><h2>How I think about the work.</h2></div><Link className="text-link" href="/insights">All articles ↗</Link></div>
     <div className="insight-cards">{latest.map(a=><Link key={a.slug} href={`/insights/${a.slug}`} className="insight-card"><time dateTime={a.publishedAt}>{formatPublicationDate(a.publishedAt)}</time><h3>{a.title}</h3><p>{a.description}</p><span>Read article ↗</span></Link>)}</div>
+  </div></section>
+
+  <section className="section audit-offer" id="audit" aria-labelledby="audit-title"><div className="container">
+    <div className="audit-panel">
+      <div className="audit-copy"><Kicker>Profit leak audit</Kicker><h2 id="audit-title">Not sure where your ad budget is leaking?</h2><p>Get a Google &amp; Meta Ads profit leak audit with a 30-day fix plan. I&apos;ll show you where spend is wasted and the quick wins to fix first. I optimize for profit, not platform metrics.</p></div>
+      <div className="audit-cta">
+        <TrackedLink className="button" href={links.upworkAudit} event="upwork_click" details={{cta_location:"audit_section",link_text:"Book the audit on Upwork"}} target="_blank" rel="noopener">Book the audit on Upwork <span aria-hidden>↗</span></TrackedLink>
+        <p className="audit-trust">Fixed price, paid safely through Upwork.</p>
+        <BookingLink className="button button-outline" ctaLocation="audit_section">Book a Call</BookingLink>
+      </div>
+    </div>
   </div></section>
 
   <section className="section contact" id="contact"><div className="container">
