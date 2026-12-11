@@ -442,3 +442,10 @@ body{overflow-x:visible}
 .audit-trust{margin:12px 0 22px;color:var(--muted);font-size:13px;text-align:center}
 @media(max-width:900px){.audit-panel{grid-template-columns:1fr}.audit-cta{max-width:420px}}
 @media(max-width:650px){.audit-panel{padding:28px 22px}.audit-offer h2{font-size:32px}.audit-copy>p{font-size:16px}.audit-cta{max-width:none}.audit-cta .button{white-space:normal;text-align:left}}
+.audit-strip{max-width:var(--max);margin:0 auto}
+.audit-strip-inner{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,48px);padding:22px clamp(22px,3vw,36px);border:1px solid rgba(167,243,208,.22);border-radius:6px;background:linear-gradient(135deg,rgba(25,183,122,.12),rgba(255,255,255,.02) 65%)}
+.audit-strip-inner>p{margin:0;color:#b9bdb9;font-size:15px;line-height:1.6}
+.audit-strip-inner>p strong{display:block;margin-bottom:2px;color:var(--paper);font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.02em}
+.audit-strip-inner .button{flex:none}
+.audit-strip + .path-band{padding-top:clamp(24px,3vw,40px)}
+@media(max-width:650px){.audit-strip-inner{flex-direction:column;align-items:stretch;padding:22px}.audit-strip-inner .button{justify-content:space-between}}

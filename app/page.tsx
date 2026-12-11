@@ -58,6 +58,10 @@ export default function Home(){
     </div>
     <div className="portrait-stage"><Image className="portrait-cutout" src="/images/jahangir-cutout-2026.webp" alt="Jahangir Ahmed, PPC and Google Ads specialist" width={1086} height={1357} priority sizes="(max-width: 900px) 100vw, 44vw"/><IntroVideo/><ProofCard/></div>
   </section>
+  <aside className="audit-strip" aria-label="Upwork audit offer"><div className="container"><div className="audit-strip-inner">
+    <p><strong>Not sure where your ad budget is leaking?</strong> <span>Get a Google &amp; Meta Ads profit leak audit with a 30-day fix plan. Fixed price, paid safely through Upwork.</span></p>
+    <TrackedLink className="button" href={links.upworkAudit} event="upwork_click" details={{cta_location:"audit_strip",link_text:"Book the audit on Upwork"}} target="_blank" rel="noopener">Book the audit on Upwork <span aria-hidden>↗</span></TrackedLink>
+  </div></div></aside>
   <section className="path-band" aria-label="Choose your business type"><div className="container"><PathPicker/></div></section>
 
   <section className="section leak-section" id="leak-check"><div className="container">
