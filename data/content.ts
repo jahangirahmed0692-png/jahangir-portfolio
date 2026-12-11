@@ -1,5 +1,7 @@
 export const links = {
   upwork: "https://www.upwork.com/freelancers/~01ff8182489f04452d?mp_source=share",
+  /** Fixed-price Upwork Project Catalog offer: Google & Meta Ads profit leak audit with a 30-day fix plan. */
+  upworkAudit: "https://www.upwork.com/services/product/marketing-a-google-meta-ads-profit-leak-audit-with-a-30-day-fix-plan-2131088188725149231",
   linkedin: "https://www.linkedin.com/in/jahangir-ahmed-11835888/",
   email: "mailto:jahangirahmed0692@gmail.com",
   /** Google Calendar appointment-schedule link. NEXT_PUBLIC_BOOKING_URL overrides it. Empty = buttons go to the on-site form. */
