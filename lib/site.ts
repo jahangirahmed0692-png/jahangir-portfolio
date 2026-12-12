@@ -7,11 +7,11 @@ export const websiteId = `${siteUrl}/#website`;
 
 // Bump when a core page's content changes meaningfully; used for sitemap lastModified.
 export const pagesUpdatedAt = {
-  home: "2026-11-21",
+  home: "2026-12-12",
   googleAdsConsultant: "2026-11-21",
   performanceMarketingSpecialist: "2026-11-21",
   metaAdsConsultant: "2026-11-21",
-  googleAdsAudit: "2026-11-21",
+  googleAdsAudit: "2026-12-12",
   googleAdsHomeServices: "2026-11-21",
 };
 
@@ -35,7 +35,7 @@ export const personSchema = {
   jobTitle: "Performance Marketing Specialist",
   description: "Performance marketing specialist and Google Ads consultant with 9+ years in paid media and $5M+ in managed ad spend across the U.S., MENA and Australia.",
   homeLocation: { "@type": "Place", name: "Lahore, Pakistan" },
-  sameAs: [links.linkedin, links.upwork],
+  sameAs: [links.linkedin, links.upwork, links.linkedinCompany, links.crunchbase],
   knowsAbout: [
     "Google Ads", "Google Search Ads", "Performance Max", "Meta Ads", "Facebook Ads", "PPC",
     "Paid media", "Paid acquisition", "Conversion tracking", "GA4", "Google Tag Manager",
@@ -60,6 +60,13 @@ export const websiteSchema = {
 };
 
 export const personRef = { "@id": personId };
+
+/** Markets served, for Service schema. U.S. first: it is the primary market. */
+export const areaServed = [
+  { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "Australia" },
+  { "@type": "Place", name: "Middle East and North Africa (MENA)" },
+];
 
 export function jsonLdString(data: object) {
   return JSON.stringify(data).replace(/</g, "\\u003c");

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EmailLink, Header, TrackedLink } from "@/components/portfolio-client";
 import { SiteFooter } from "@/components/site-footer";
 import { links } from "@/data/content";
-import { jsonLdString, personRef, siteUrl } from "@/lib/site";
+import { areaServed, jsonLdString, personRef, siteUrl } from "@/lib/site";
 import styles from "../google-ads-consultant/page.module.css";
 
 const pageUrl = `${siteUrl}/google-ads-audit`;
@@ -48,6 +48,7 @@ const faqs = [
   ["What access do you need?", "Read-only access to Google Ads, plus GA4 and Google Tag Manager where possible. Context on your margins, close rates and what a good lead looks like makes the audit far more useful."],
   ["Do you also fix the issues you find?", "Yes, if you want. Some clients use the audit as a plan for their in-house team or agency. Others ask me to implement the changes or manage the account afterwards."],
   ["Do you audit Performance Max campaigns?", "Yes. PMax is reviewed separately because its reporting hides a lot. I look at asset groups, audience signals, search themes, brand overlap and how it interacts with Search campaigns."],
+  ["Do you audit Google Ads accounts for U.S. businesses?", "Yes. U.S. businesses are my primary market, including local services, B2B and eCommerce accounts. I work remotely from Lahore, and review calls run on weekday mornings U.S. Eastern time."],
   ["Can you audit Meta Ads as well?", "Yes. Many accounts need both reviewed together, especially where Meta retargets traffic that Google brings in. See my Meta Ads consulting page for how I approach Facebook and Instagram."],
 ];
 
@@ -61,7 +62,7 @@ export default function GoogleAdsAuditPage() {
         { "@type": "ListItem", position: 3, name: "Google Ads Audit", item: pageUrl },
       ] },
       { "@type": "Service", "@id": `${pageUrl}#service`, url: pageUrl, name: "Google Ads audit", description,
-        serviceType: "Google Ads and PPC account audit", provider: personRef },
+        serviceType: "Google Ads and PPC account audit", provider: personRef, areaServed },
     ],
   };
 
