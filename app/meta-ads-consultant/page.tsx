@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EmailLink, Header, TrackedLink } from "@/components/portfolio-client";
 import { SiteFooter } from "@/components/site-footer";
 import { links } from "@/data/content";
-import { jsonLdString, personRef, siteUrl } from "@/lib/site";
+import { areaServed, jsonLdString, personRef, siteUrl } from "@/lib/site";
 import styles from "../google-ads-consultant/page.module.css";
 
 const pageUrl = `${siteUrl}/meta-ads-consultant`;
@@ -70,7 +70,7 @@ export default function MetaAdsConsultantPage() {
         { "@type": "ListItem", position: 2, name: "Meta Ads Consultant", item: pageUrl },
       ] },
       { "@type": "Service", "@id": `${pageUrl}#service`, url: pageUrl, name: "Meta Ads consulting", description,
-        serviceType: "Facebook and Instagram advertising strategy, management and measurement", provider: personRef },
+        serviceType: "Facebook and Instagram advertising strategy, management and measurement", provider: personRef, areaServed },
     ],
   };
 

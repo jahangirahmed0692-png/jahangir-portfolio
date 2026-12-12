@@ -62,6 +62,7 @@ export default function GoogleAdsHomeServicesPage() {
       ] },
       { "@type": "Service", "@id": `${pageUrl}#service`, url: pageUrl, name: "Google Ads management for home service businesses", description,
         serviceType: "Google Ads lead generation for roofing, tree service, pest control and other home services", provider: personRef,
+        areaServed: { "@type": "Country", name: "United States" },
         audience: { "@type": "BusinessAudience", audienceType: "Home service and local trade businesses" } },
     ],
   };

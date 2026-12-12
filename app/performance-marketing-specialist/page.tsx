@@ -1,5 +1,5 @@
 import { SiteFooter } from "@/components/site-footer";
-import { personRef } from "@/lib/site";
+import { areaServed, personRef } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmailLink, Header, TrackedLink } from "@/components/portfolio-client";
@@ -75,7 +75,7 @@ const schema = {
       "@type": "Service", "@id": `${pageUrl}#service`, url: pageUrl,
       name: "Performance marketing consulting and paid media management", description,
       serviceType: "Cross-channel paid acquisition, measurement and optimization",
-      provider: personRef,
+      provider: personRef, areaServed,
     },
   ],
 };

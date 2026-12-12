@@ -1,5 +1,5 @@
 import { SiteFooter } from "@/components/site-footer";
-import { personRef } from "@/lib/site";
+import { areaServed, personRef } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmailLink, Header, TrackedLink } from "@/components/portfolio-client";
@@ -90,7 +90,7 @@ export default function GoogleAdsConsultantPage() {
     serviceType: "Google Ads strategy, campaign management and account audits",
     url: pageUrl,
     description,
-    provider: personRef,
+    provider: personRef, areaServed,
   };
 
   return <>

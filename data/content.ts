@@ -3,6 +3,8 @@ export const links = {
   /** Fixed-price Upwork Project Catalog offer: Google & Meta Ads profit leak audit with a 30-day fix plan. */
   upworkAudit: "https://www.upwork.com/services/product/marketing-a-google-meta-ads-profit-leak-audit-with-a-30-day-fix-plan-2131088188725149231",
   linkedin: "https://www.linkedin.com/in/jahangir-ahmed-11835888/",
+  linkedinCompany: "https://www.linkedin.com/company/jahangir-ahmed-consulting/",
+  crunchbase: "https://www.crunchbase.com/organization/jahangir-ahmed-consulting",
   email: "mailto:jahangirahmed0692@gmail.com",
   /** Google Calendar appointment-schedule link. NEXT_PUBLIC_BOOKING_URL overrides it. Empty = buttons go to the on-site form. */
   booking: process.env.NEXT_PUBLIC_BOOKING_URL || "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1P7vxLSYSBjYxsqdCTvRTgildSrwVDJA5llxfIEjXknmZq3fwa-WsPE-bTaqTxRleZPZd6558S",

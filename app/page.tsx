@@ -135,7 +135,7 @@ export default function Home(){
     <div className="contact-grid">
       <div className="contact-options">
         <h3>Talk it through</h3>
-        <p>Pick a 20-minute slot on my calendar, or send the form and I&apos;ll reply by email.</p>
+        <p>Pick a 20-minute slot on my calendar (weekday mornings, U.S. Eastern time), or send the form and I&apos;ll reply by email.</p>
         <BookingLink className="button" ctaLocation="contact">Book a Call</BookingLink>
         <ul>
           <li><span>Email</span><EmailLink ctaLocation="final_cta" linkText="jahangirahmed0692@gmail.com" className="email-link">jahangirahmed0692@gmail.com</EmailLink></li>
