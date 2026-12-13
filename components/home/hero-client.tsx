@@ -1,25 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { Delta, Dialog } from "@/components/portfolio-client";
 import { track } from "@/lib/tracking";
 import s from "./hero.module.css";
 
 /* All figures come from data/content.ts (results and case studies). */
-const revenueFlips = [
-  ["$889,930", "tracked revenue · hospice care"],
-  ["$303,027", "tracked revenue · tree service"],
-  ["$264,600", "tracked revenue · tire repair"],
-  ["$229,483", "tracked revenue · roofing"],
-] as const;
-
 const proofs = [
-  ["2x → 6x", "ROAS", "Oaklynn · eCommerce"],
-  ["$229,483", "from 102 leads at $116", "Roofing · 90 days"],
-  ["4x → 8x", "Meta ROAS", "Sonder Mens · multi-location"],
-  ["$34", "per lead, 210 leads", "Tree service · 90 days"],
-  ["1.3% → 4%+", "conversion rate", "B2B SaaS"],
+  ["2x → 6x", "return on ad spend", "Oaklynn · under $3K a month"],
+  ["$229,483", "revenue from 102 leads", "Roofing company · 90 days"],
+  ["4x → 8x", "Meta Ads return on ad spend", "Sonder Mens · 5 months"],
 ] as const;
 
 function useReducedMotion() {
@@ -42,21 +32,6 @@ function useCycle(length: number, ms: number, paused: boolean) {
     return () => clearInterval(t);
   }, [length, ms, paused]);
   return [i, setI] as const;
-}
-
-/** Headline: "platform metrics" gets struck through and real revenue figures flip in beneath it. */
-export function HeroHeadline() {
-  const reduced = useReducedMotion();
-  const [i] = useCycle(revenueFlips.length, 2800, reduced);
-  const [value, label] = revenueFlips[i];
-  return <>
-    <p className={s.title}>Paid media optimized for <span className={s.profit}>profit</span>, not <span className={s.struck}>platform metrics</span>.</p>
-    <p className={s.flip} aria-label="Real results: tracked revenue from campaigns I managed">
-      <span className={s.arrow} aria-hidden>↳</span>
-      <span className={s.flipValue} key={value} aria-hidden>{value}</span>
-      <span className={s.flipLabel} key={label} aria-hidden>{label}</span>
-    </p>
-  </>;
 }
 
 /** Card over the portrait that cycles through real wins. */
@@ -86,7 +61,6 @@ export function IntroVideo() {
   return <>
     <button type="button" className={s.introTile} onClick={() => { setOpen(true); track("intro_video_open", { cta_location: "hero" }); }} aria-label="Watch the 60-second intro video">
       <span className={s.introThumb}>
-        <Image src={INTRO_POSTER} alt="" width={1280} height={720} sizes="180px" />
         <span className={s.introPlay} aria-hidden><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
       </span>
       <span className={s.introText}><strong>Watch the intro</strong><small>60 sec · what I do</small></span>

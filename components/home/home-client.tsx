@@ -1,7 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { results } from "@/data/content";
+import { createContext, useContext, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/tracking";
 import { CaseStudyGrid, EmailLink } from "@/components/portfolio-client";
 import s from "./home.module.css";
@@ -80,11 +79,8 @@ export function PathPicker() {
   return <div className={s.picker}>
     <p className={s.pickerLabel} id="path-label">What kind of business are you?</p>
     <div className={s.pathGrid} role="group" aria-labelledby="path-label">
-      {pathKeys.map((k) => <button key={k} type="button" aria-pressed={path === k} onClick={() => setPath(k)}>
-        <strong>{paths[k].label}</strong><small>{paths[k].hint}</small>
-      </button>)}
+      {pathKeys.map((k) => <button key={k} type="button" aria-pressed={path === k} onClick={() => setPath(k)} title={paths[k].hint}>{paths[k].label}</button>)}
     </div>
-    <p className={s.pathNote} aria-live="polite">{path ? <>{paths[path].headline} <a href="#case-studies">See the most relevant work ↓</a></> : "Pick one and the page puts the most relevant results first."}</p>
   </div>;
 }
 
@@ -170,76 +166,20 @@ export function LeakCheck() {
   </div>;
 }
 
-/* ------------------------------------------------------------------ */
-/* Count-up numbers: full value is rendered on the server; the          */
-/* animation only runs once, when the number first scrolls into view.   */
-/* ------------------------------------------------------------------ */
-
-export function CountUp({ value }: { value: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
-  useEffect(() => {
-    const m = value.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
-    const el = ref.current;
-    if (!m || !el || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const [, pre, num, post] = m;
-    const target = Number(num.replace(/,/g, ""));
-    const decimals = num.includes(".") ? num.split(".")[1].length : 0;
-    const fmt = (n: number) => pre + n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + post;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < innerHeight && rect.bottom > 0) return;
-    let raf = 0;
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now();
-      const step = (t: number) => {
-        const p = Math.min(1, (t - start) / 1100);
-        const eased = 1 - Math.pow(1 - p, 3);
-        setShown(fmt(target * eased));
-        if (p < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [value]);
-  return <span ref={ref}>{shown}</span>;
-}
-
-/* ------------------------------------------------------------------ */
-/* Results: Platform view vs Business view                             */
-/* ------------------------------------------------------------------ */
-
-const num = (v: string) => Number(v.replace(/[^\d.]/g, ""));
-
-export function ResultsToggle() {
-  const [view, setView] = useState<"platform" | "business">("platform");
-  const featured = results.filter((r) => r.featured);
-  const choose = (v: "platform" | "business") => { setView(v); track("results_view_toggle", { view: v }); };
-  return <>
-    <div className={s.toggleRow}>
-      <div className={s.toggle} role="group" aria-label="Choose how results are measured">
-        <button type="button" aria-pressed={view === "platform"} onClick={() => choose("platform")}>Platform view</button>
-        <button type="button" aria-pressed={view === "business"} onClick={() => choose("business")}>Business view</button>
+/** Friendly intro card; the calculator opens on demand so the page stays calm. */
+export function LeakCheckPanel() {
+  const [open, setOpen] = useState(false);
+  return <div className={s.toolCard}>
+    <div className={s.toolIntro}>
+      <div>
+        <p className="kicker">Free tool · Lead Leak Check</p>
+        <h2>What does a customer really cost you?</h2>
+        <p>Move a few sliders to match your account. You&apos;ll see the number most reports leave out, and where the money is most likely leaking.</p>
       </div>
-      <p className={s.toggleHint}>{view === "platform" ? "What the ad platform reports. Most reports stop here." : "What the business actually got from the same campaigns."}</p>
+      {!open && <button className="button" type="button" aria-expanded={false} aria-controls="leak-tool" onClick={() => { setOpen(true); track("leak_check_interaction", { field: "open" }); }}>Try the calculator <span aria-hidden>→</span></button>}
     </div>
-    <div className={`${s.results} ${view === "business" ? s.business : ""}`}>
-      {featured.map((r) => {
-        const spend = num(r.leads) * num(r.cpl);
-        const perDollar = num(r.revenue) / spend;
-        const metrics: [string, string][] = view === "platform"
-          ? [[r.leads, "Leads"], [r.cpl, "Cost per lead"], [`~${usd(spend)}`, "Ad spend (leads × CPL)"]]
-          : [[r.revenue, "Tracked revenue"], [r.revenuePerLead, "Revenue per qualified lead"], [`~${perDollar.toFixed(0)}×`, "Revenue per ad dollar"]];
-        return <article key={`${r.industry}-${r.revenue}`} className={s.result}>
-          <header><h3>{r.industry}</h3><span>{r.period}</span></header>
-          <div className={s.resultMetrics}>{metrics.map(([a, b]) => <div key={b}><strong>{view === "business" ? <CountUp value={a} /> : a}</strong><span>{b}</span></div>)}</div>
-        </article>;
-      })}
-    </div>
-    <p className={s.resultsNote}>Campaigns I managed directly. Revenue is what the client tracked from paid leads. Ad spend is estimated as leads × cost per lead.</p>
-  </>;
+    <div id="leak-tool" hidden={!open}>{open && <LeakCheck />}</div>
+  </div>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -248,44 +188,13 @@ export function ResultsToggle() {
 
 export function PathCaseStudies() {
   const { path } = useHome();
+  const [all, setAll] = useState(false);
+  const order = path ? paths[path].order : [0, 3, 5, 1, 2, 4];
   return <>
     {path && <p className={s.pathIntro}><strong>{paths[path].headline}</strong> {paths[path].intro}</p>}
-    <CaseStudyGrid order={path ? paths[path].order : undefined} />
+    <CaseStudyGrid order={all ? order : order.slice(0, 3)} />
+    {!all && <div className={s.moreRow}><button type="button" className="button button-outline" onClick={() => setAll(true)}>See all {order.length} case studies <span aria-hidden>↓</span></button></div>}
   </>;
-}
-
-/* ------------------------------------------------------------------ */
-/* Acquisition system map (replaces Diagnosis, Framework, Operations)  */
-/* ------------------------------------------------------------------ */
-
-const stages = [
-  { name: "Traffic", question: "Are we reaching the right market?", leak: "Spend goes to the wrong locations, devices, placements or audiences before anyone even searches for you.", check: "Location and schedule settings, Performance Max placements, Meta placements and audience overlap, budget pacing.", proof: "Sonder Mens: location-specific Google and Meta campaigns took Meta ROAS from about 4x to 8x." },
-  { name: "Intent", question: "Are we attracting people likely to buy?", leak: "Budget leaks into informational, competitor, price-shopper and irrelevant searches.", check: "Search-term analysis, negative keyword lists, match types, keyword expansion, account structure.", proof: "Tree service: 210 leads at $34 each, tied to $303,027 in tracked revenue." },
-  { name: "Conversion", question: "Can the traffic become a customer?", leak: "Good traffic lands on a page or offer that doesn't match what the ad promised.", check: "Message match, form friction, call handling, speed to follow-up, landing-page recommendations.", proof: "B2B SaaS: conversion rate from about 1.3% to over 4%, CAC from ~$8K to ~$3K." },
-  { name: "Attribution", question: "Are we measuring the right actions?", leak: "Bidding systems learn from missing, duplicated or low-value conversions.", check: "GA4, GTM, Google Ads conversions, enhanced conversions, Meta Pixel and Conversions API, tracking QA.", proof: "Hospice care: 216 qualified leads tied to $889,930 in tracked revenue." },
-  { name: "Economics", question: "Does acquisition make financial sense?", leak: "Cost per lead looks fine while cost per customer quietly doesn't.", check: "CPA and CPL against close rate, revenue per lead, 3- and 7-day conversion diagnostics, lead-quality checks.", proof: "Oaklynn: return orders cut from ~40% to 15% while ROAS went from ~2x to 6x." },
-  { name: "Scale", question: "Where can investment increase without destroying efficiency?", leak: "More budget breaks what was working.", check: "Impression share, budget pacing, bidding strategy, where extra spend still pays back.", proof: "Oaklynn held about 6x ROAS for 2+ quarters, all on under $3K a month, because the gains came from customer quality, not spend." },
-];
-
-export function SystemMap() {
-  const [active, setActive] = useState(1);
-  const st = stages[active];
-  const pick = (i: number) => { setActive(i); track("system_map_select", { stage: stages[i].name }); };
-  return <div className={s.map}>
-    <div className={s.stages} role="tablist" aria-label="Acquisition system stages">
-      {stages.map((x, i) => <button key={x.name} id={`stage-tab-${i}`} role="tab" type="button" aria-selected={active === i} aria-controls="stage-panel" onClick={() => pick(i)}>
-        <span>{x.name}</span>
-      </button>)}
-    </div>
-    <div className={s.stagePanel} id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${active}`}>
-      <p className={s.stageQ}>{st.question}</p>
-      <div className={s.stageCols}>
-        <div><h3>Where money leaks</h3><p>{st.leak}</p></div>
-        <div><h3>What I check</h3><p>{st.check}</p></div>
-        <div><h3>Proof</h3><p>{st.proof}</p></div>
-      </div>
-    </div>
-  </div>;
 }
 
 /* ------------------------------------------------------------------ */

@@ -1,0 +1,133 @@
+/* ==================================================================== */
+/* Light, friendly theme (2026-12). Loaded after globals.css, so it      */
+/* re-skins every page: white and warm-cream sections, rounded cards,    */
+/* bold sentence-case headlines, one sans font, solid pill buttons.      */
+/* ==================================================================== */
+
+html:root{
+  --ink:#ffffff;            /* page background (was near-black) */
+  --panel:#f6f8f5;          /* card background on white */
+  --paper:#17251f;          /* main text */
+  --muted:#5a6762;          /* secondary text */
+  --green:#0f7a52;          /* brand green: buttons, accents */
+  --green-hover:#0b6644;
+  --mint:#0f7a52;           /* accent text (was pale mint on dark) */
+  --light:#fbf7f1;          /* warm cream sections */
+  --dark-text:#17251f;
+  --line:rgba(23,37,31,.11);
+  --amber:#b4610e;
+  --soft-mint:#e9f6ef;
+  --soft-peach:#fdf1e7;
+  --soft-sky:#eaf2fb;
+  --soft-lilac:#f1eefb;
+  --radius:22px;
+  --radius-sm:14px;
+  --shadow:0 1px 2px rgba(23,37,31,.05),0 12px 32px -18px rgba(23,37,31,.28);
+  --shadow-lg:0 2px 4px rgba(23,37,31,.04),0 28px 60px -28px rgba(23,37,31,.35);
+  --font-plex:var(--font-inter);   /* one typeface across the site */
+}
+body{background:#fff;color:var(--paper);-webkit-font-smoothing:antialiased}
+::selection{background:#cdeedd}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+/* Type: friendly, bold, sentence case */
+.section h2,.final-cta h2{font-weight:700;letter-spacing:-.035em;line-height:1.08;font-size:clamp(34px,3.6vw,54px);text-wrap:balance}
+.kicker,.kicker.dark,.light .kicker{margin-bottom:16px;color:var(--green);font:600 15px/1.4 var(--font-inter),sans-serif;letter-spacing:0;text-transform:none}
+.section-heading{margin-bottom:48px}
+.section-heading>p,.lead{color:var(--muted)}
+.light{background:var(--light);color:var(--paper)}
+.light .section-heading>p,.lead.dark{color:var(--muted)}
+
+/* Header */
+.site-header{background:rgba(255,255,255,.86);border-bottom:1px solid transparent;backdrop-filter:blur(14px)}
+.site-header.scrolled{background:rgba(255,255,255,.96);border-color:var(--line);box-shadow:0 6px 24px -18px rgba(23,37,31,.35)}
+.site-header nav{color:#33423c;font-size:14px;font-weight:500}
+.site-header nav a:hover{color:var(--green)}
+.brand{font-size:15px;font-weight:700;color:var(--paper)}
+.monogram{border:0;border-radius:12px;background:var(--green);color:#fff;font:700 13px var(--font-inter),sans-serif}
+.menu span{background:var(--paper)}
+@media(max-width:900px){.site-header{background:rgba(255,255,255,.97)}.site-header nav{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgba(23,37,31,.3)}}
+
+/* Buttons: solid pills */
+.button,.button.button-small{
+  border:1px solid var(--green);background:var(--green);color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 24px -14px rgba(15,122,82,.9);
+}
+.button>span[aria-hidden]{background:rgba(255,255,255,.18);color:#fff}
+.button:hover{background:var(--green-hover);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 14px 28px -14px rgba(15,122,82,.95),0 0 0 4px rgba(15,122,82,.12)}
+.button:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
+.button:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}
+.button.button-outline,.button.button-ghost,.button.resume-button{background:#fff;color:var(--paper);border-color:rgba(23,37,31,.18);box-shadow:0 1px 2px rgba(23,37,31,.06);backdrop-filter:none}
+.button.button-outline>span[aria-hidden],.button.button-ghost>span[aria-hidden],.button.resume-button>span[aria-hidden]{background:var(--soft-mint);color:var(--green)}
+.button.button-outline:hover,.button.button-ghost:hover,.button.resume-button:hover{background:#fff;color:var(--paper);border-color:var(--green);box-shadow:0 0 0 4px rgba(15,122,82,.1)}
+.button.dark-button{background:var(--paper);border-color:var(--paper);color:#fff;box-shadow:0 10px 24px -14px rgba(23,37,31,.7)}
+.button.dark-button>span[aria-hidden]{background:rgba(255,255,255,.16);color:#fff}
+.button.dark-button:hover{background:#24362f}
+.button ~ .text-link,.light .button ~ .text-link{border-color:rgba(23,37,31,.18);background:#fff;color:var(--paper);box-shadow:0 1px 2px rgba(23,37,31,.06)}
+.button ~ .text-link:hover{color:var(--paper);border-color:var(--green);background:#fff}
+.text-link{border-bottom-color:rgba(15,122,82,.35);color:var(--green)}
+.text-link:hover{color:var(--green-hover)}
+.sticky-cta{background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(23,37,31,.4)}
+.sticky-cta>span{color:var(--muted)}
+
+/* Hero (inner pages) */
+.hero-intro{color:var(--muted)}
+.eyebrow{color:var(--green);font:600 14px/1.3 var(--font-inter),sans-serif;letter-spacing:0;text-transform:none}
+.eyebrow span{background:var(--green)}
+.hero h1{font-weight:700;letter-spacing:-.04em}
+.hero h1 span{color:var(--green)}
+.credibility strong{color:var(--green);font-weight:700}
+.credibility>div,.credibility>div:first-child{border-color:var(--line)}
+
+/* Cards everywhere: rounded, soft */
+.case-grid{gap:20px;border:0}
+.case-card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--paper);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.case-card:hover{background:#fff;transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(15,122,82,.35)}
+.case-card h3{font-weight:700;letter-spacing:-.03em}
+.case-card .kicker{font-size:13px;color:var(--muted);font-weight:600}
+.case-no{color:#9aa59f}
+.case-summary{color:var(--muted)}
+.case-metrics strong{color:var(--green);font-weight:700}
+.case-metrics span{color:var(--muted);text-transform:none;letter-spacing:0;font-size:13px}
+.case-metrics strong .before,.modal-metrics strong .before,.light .modal-metrics strong .before{color:#8a958f}
+.case-metrics strong .delta-arrow,.modal-metrics strong .delta-arrow{color:#9aa59f}
+.case-open{border-bottom-color:rgba(15,122,82,.35);color:var(--green);font-weight:600}
+.case-open b{color:var(--green)}
+.case-card:focus-visible,.cert-card:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.expertise-grid article{border-radius:var(--radius);border-color:var(--line);background:var(--panel)}
+.tag-list span{border-color:var(--line);border-radius:999px;background:#fff;color:#33423c}
+.platform-mark{border:0;border-radius:12px;background:var(--soft-mint);color:var(--green)}
+.problem-grid,.problem-grid article{border-color:var(--line)}
+.insight-card{border-radius:var(--radius);border-color:var(--line);background:#fff;box-shadow:var(--shadow)}
+.insight-card:hover{border-color:rgba(15,122,82,.35);box-shadow:var(--shadow-lg)}
+.insight-card time{color:var(--muted)}
+.insight-card h3{font-weight:700}
+.steps li{border-radius:var(--radius);border-top:0;background:var(--panel)}
+.cert-card{border-radius:var(--radius-sm);border-color:var(--line);background:#fff;color:var(--paper)}
+.testimonial-grid blockquote{border-color:var(--line)}
+.audit-panel,.audit-strip-inner{border-radius:var(--radius)}
+.audit-copy>p,.audit-strip-inner>p{color:var(--muted)}
+.audit-strip-inner>p strong{color:var(--paper)}
+.hero-audit a{color:var(--green);border-bottom-color:rgba(15,122,82,.35)}
+.hero-audit a:hover{color:var(--green-hover);border-color:var(--green)}
+.email-link{color:var(--green);border-bottom-color:rgba(15,122,82,.35)}
+.email-copied{background:#fff;color:var(--green);box-shadow:var(--shadow)}
+
+/* Dialogs */
+.overlay{background:rgba(23,37,31,.55)}
+.dialog{border-radius:var(--radius);background:#fff}
+.dialog>.kicker{color:var(--green)}
+.modal-metrics{border-color:var(--line)}
+.modal-metrics strong{color:var(--green);font-weight:700}
+.modal-metrics span{text-transform:none;font-size:13px}
+.modal-tags span{border-radius:999px}
+.dialog.video-dialog{border-radius:var(--radius)}
+
+/* Footer */
+.footer{max-width:none;margin:0;padding:56px max(clamp(22px,4vw,64px),calc((100vw - 1360px)/2 + 64px)) 30px;border-top:1px solid var(--line);background:var(--light)}
+.footer p{color:var(--muted)}
+.footer-links a:hover{color:var(--green)}
+.footer>small{color:var(--muted);text-transform:none}
+
+/* Inner-page hero eyebrow: page modules colour every hero <p>; keep the eyebrow green */
+html main p.eyebrow.eyebrow{color:var(--green)}
