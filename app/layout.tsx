@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { GoogleTagManager } from "@next/third-parties/google";
-import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import "./theme.css";
 import { jsonLdString, personSchema, websiteSchema } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const plex = IBM_Plex_Mono({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 const siteUrl = "https://jahangirahmed.com";
 const pageTitle = "Jahangir Ahmed | Google Ads & Meta Ads Specialist (PPC)";
 const pageDescription = "Jahangir Ahmed is a PPC specialist for Google Ads and Meta Ads with 9+ years in paid media and $5M+ in ad spend managed for U.S., MENA and Australian businesses.";
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${plex.variable}`}>
+    <html lang="en" className={inter.variable}>
       {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString({ "@context": "https://schema.org", "@graph": [websiteSchema, personSchema] }) }} />

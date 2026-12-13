@@ -1,45 +1,32 @@
-/* Headline */
-.title{margin:0;font-size:clamp(42px,4.6vw,74px);line-height:1;letter-spacing:-.05em;font-weight:550;text-wrap:balance}
-.profit{color:var(--mint)}
-.struck{position:relative;color:#8d948f;white-space:nowrap}
-.struck::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.075em;background:var(--amber);transform-origin:left center;animation:strike .7s cubic-bezier(.6,0,.2,1) .6s both}
-@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
-.flip{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;min-height:1.6em;margin:18px 0 0;font:500 clamp(18px,1.7vw,24px)/1.3 var(--font-plex),monospace}
-.arrow{color:#6b7570}
-.flipValue{color:var(--mint);font-weight:600;font-variant-numeric:tabular-nums;animation:flipIn .5s cubic-bezier(.2,.7,.2,1) both}
-.flipLabel{color:var(--muted);font-size:.62em;letter-spacing:.04em;text-transform:uppercase;animation:flipIn .5s .08s cubic-bezier(.2,.7,.2,1) both}
-@keyframes flipIn{from{opacity:0;transform:translateY(.45em) rotateX(-70deg)}to{opacity:1;transform:none}}
-
-/* Proof card over the portrait */
-.card{position:absolute;z-index:2;left:clamp(-56px,-3.5vw,-16px);bottom:clamp(28px,5vw,64px);display:grid;gap:10px;width:min(300px,78%);padding:18px 20px 16px;border:1px solid rgba(167,243,208,.22);background:rgba(17,20,19,.88);box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(14px)}
-.cardKicker{color:#7d8782;font:500 12px var(--font-plex),monospace;text-transform:uppercase;letter-spacing:.08em}
-.cardBody{display:grid;gap:4px;min-height:84px;animation:cardIn .45s ease both}
-.cardBody strong{color:var(--mint);font:600 clamp(24px,2.3vw,32px)/1.05 var(--font-plex),monospace;letter-spacing:-.03em}
-.cardBody>span{color:var(--paper);font-size:15px}
+/* Floating result card over the portrait */
+.card{position:absolute;z-index:3;left:clamp(-40px,-2.5vw,-8px);bottom:clamp(36px,6vw,80px);display:grid;gap:10px;width:min(270px,74%);padding:18px 20px 16px;border:1px solid rgba(23,37,31,.08);border-radius:20px;background:#fff;box-shadow:0 2px 4px rgba(23,37,31,.04),0 24px 50px -22px rgba(23,37,31,.4)}
+.cardKicker{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:600}
+.cardKicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf7f;box-shadow:0 0 0 4px rgba(47,191,127,.18)}
+.cardBody{display:grid;gap:3px;min-height:76px;animation:cardIn .45s ease both}
+.cardBody strong{color:var(--green);font-size:clamp(26px,2.3vw,32px);font-weight:750;line-height:1.05;letter-spacing:-.03em}
+.cardBody>span{color:var(--paper);font-size:15px;font-weight:500}
 .cardBody strong span{color:inherit;font:inherit}
-.cardBody strong :global(.before){color:var(--amber)}
+.cardBody strong :global(.before){color:#9aa59f}
 .cardBody small{color:var(--muted);font-size:13px}
 @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .dots{display:flex;gap:6px}
-.dots button{width:18px;height:4px;padding:0;border:0;background:#3a423e;cursor:pointer;transition:background .2s,width .2s}
-.dots button[aria-pressed=true]{width:28px;background:var(--green)}
-.dots button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#d6ddd9;cursor:pointer;transition:background .2s,width .2s}
+.dots button[aria-pressed=true]{width:22px;background:var(--green)}
+.dots button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.cardBody{animation:none}}
+@media(max-width:650px){.card{left:4px;bottom:14px;width:min(240px,70%);padding:14px 16px 12px}.cardBody{min-height:66px}.cardBody strong{font-size:24px}.cardBody>span{font-size:14px}}
 
-@media(prefers-reduced-motion:reduce){.struck::after,.flipValue,.flipLabel,.cardBody{animation:none}}
-@media(max-width:650px){.title{font-size:clamp(38px,11vw,52px)}.card{left:12px;bottom:16px;width:min(280px,86%)}}
-
-/* Intro video tile, beside the portrait (top right), opposite the proof card */
-.introTile{position:absolute;z-index:3;left:clamp(-110px,-7vw,-24px);top:9%;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid rgba(167,243,208,.28);background:rgba(17,20,19,.88);color:var(--paper);box-shadow:0 18px 44px rgba(0,0,0,.5);backdrop-filter:blur(14px);cursor:pointer;text-align:left;font:inherit;transition:border-color .2s,transform .2s}
-.introTile:hover{border-color:var(--mint);transform:translateY(-2px)}
-.introTile:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.introThumb{position:relative;display:block;width:112px;aspect-ratio:16/9;overflow:hidden;background:#0d0f0f}
-.introThumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
-.introPlay{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#0b1f17;box-shadow:0 0 0 0 rgba(167,243,208,.55);animation:introPulse 2.4s ease-out infinite}
-.introText{display:grid;gap:3px}
-.introText strong{font-size:14px;font-weight:650;letter-spacing:-.01em}
-.introText small{font:500 11px var(--font-plex),monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* "Watch the intro" pill, top right of the portrait */
+.introTile{position:absolute;z-index:3;right:clamp(-24px,-1.5vw,0px);top:12%;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid rgba(23,37,31,.08);border-radius:999px;background:#fff;color:var(--paper);box-shadow:0 2px 4px rgba(23,37,31,.04),0 18px 40px -20px rgba(23,37,31,.4);cursor:pointer;text-align:left;font:inherit;transition:transform .2s,box-shadow .2s}
+.introTile:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(23,37,31,.04),0 22px 44px -20px rgba(23,37,31,.5)}
+.introTile:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.introThumb{position:relative;display:block}
+.introThumb img{display:none}
+.introPlay{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;box-shadow:0 0 0 0 rgba(15,122,82,.45);animation:introPulse 2.4s ease-out infinite}
+.introText{display:grid;gap:2px}
+.introText strong{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.introText small{color:var(--muted);font-size:12px}
 .introVideo{display:block;width:100%;aspect-ratio:16/9;background:#000}
-@keyframes introPulse{0%{box-shadow:0 0 0 0 rgba(167,243,208,.5)}70%{box-shadow:0 0 0 12px rgba(167,243,208,0)}100%{box-shadow:0 0 0 0 rgba(167,243,208,0)}}
+@keyframes introPulse{0%{box-shadow:0 0 0 0 rgba(15,122,82,.4)}70%{box-shadow:0 0 0 12px rgba(15,122,82,0)}100%{box-shadow:0 0 0 0 rgba(15,122,82,0)}}
 @media(prefers-reduced-motion:reduce){.introPlay{animation:none}}
-@media(max-width:900px){.introTile{left:auto;right:6px;top:5%;padding:8px 12px 8px 8px;gap:10px}.introThumb{width:auto;aspect-ratio:auto;background:none;overflow:visible}.introThumb img{display:none}.introPlay{position:static;margin:0;width:34px;height:34px}.introText strong{font-size:13px;max-width:5.5em;line-height:1.2}.introText small{display:none}}
+@media(max-width:650px){.introTile{right:4px;top:6%;padding:6px 12px 6px 6px;gap:8px}.introPlay{width:32px;height:32px}.introText strong{font-size:13px}.introText small{display:none}}
