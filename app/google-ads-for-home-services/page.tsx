@@ -45,10 +45,10 @@ const playbook = [
 
 const faqs = [
   ["Does Google Ads work for home service businesses?", "Yes. People search when they need a roofer, tree service or pest control company, often urgently. Google Ads puts you in front of that demand. It works best when targeting, negatives and tracking stop spend going to people who will never book."],
-  ["How much should a home service business spend on Google Ads?", "It depends on your service area, competition and job value. The accounts on this page ran on roughly $3K–$5K over the period shown. Start with a budget that can produce enough leads to judge, then scale on cost per booked job."],
+  ["How much should a home service business spend on Google Ads?", "It depends on your service area, competition and job value. The accounts on this page ran on roughly $1K–$4.5K a month. Start with a budget that can produce enough leads to judge, then scale on cost per booked job."],
   ["Should I use Local Services Ads or Google Search Ads?", "Often both. Local Services Ads charge per lead and show the Google Guaranteed badge, while Search ads give more control over services, keywords and landing pages. I look at which one brings better-quality jobs for your trade."],
   ["Why are my Google Ads leads low quality?", "The usual causes are broad matching into DIY or job searches, targeting outside your service area, counting every call as a lead, and landing pages that don’t qualify the enquiry. An audit usually finds the main cause quickly."],
-  ["Do you work with roofing companies?", "Yes. One roofing account generated 102 leads and about $229K in tracked revenue over 90 days, at a $116 cost per lead. Another produced 66 leads and about $143K in revenue over six months on a $1K budget."],
+  ["Do you work with roofing companies?", "Yes. One roofing account generated 102 leads and about $229K in tracked revenue over 90 days, at a $116 cost per lead. Another produced 66 leads and about $143K in revenue over six months on a $1K monthly budget."],
 ];
 
 export default function GoogleAdsHomeServicesPage() {
@@ -88,7 +88,7 @@ export default function GoogleAdsHomeServicesPage() {
         <div className="container">
           <p className="kicker dark">Home service results</p>
           <div className={styles.sectionHeading}><h2>Google Ads results for local service businesses.</h2><p>Campaigns I managed directly. Revenue is tracked revenue reported by the business.</p></div>
-          {outcomes.map((r) => <div key={r.industry + r.period} className={styles.b2bProof}><div><span>{r.period} · {r.budget} budget</span><h3>{r.industry}</h3></div><p>{r.leads} leads at a {r.cpl} cost per lead, with {r.revenue} in tracked revenue (about {r.revenuePerLead} per lead).</p></div>)}
+          {outcomes.map((r) => <div key={r.industry + r.period} className={styles.b2bProof}><div><span>{r.period} · {r.budget}</span><h3>{r.industry}</h3></div><p>{r.leads} leads at a {r.cpl} cost per lead, with {r.revenue} in tracked revenue (about {r.revenuePerLead} per lead).</p></div>)}
         </div>
       </section>
 

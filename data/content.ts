@@ -12,10 +12,10 @@ export const links = {
 
 export const results = [
   { industry: "Hospice Care", revenue: "$889,930", leads: "216", period: "6 months", cpl: "$200", revenuePerLead: "~$4,120", budget: "$7.2K", featured: true },
-  { industry: "Roofing Company", revenue: "$229,483", leads: "102", period: "90 days", cpl: "$116", revenuePerLead: "~$2,250", budget: "$3.9K", featured: true },
-  { industry: "Tree Service Company", revenue: "$303,027", leads: "210", period: "90 days", cpl: "$34", revenuePerLead: "~$1,443", budget: "$3.2K", featured: true },
-  { industry: "Roofing Company", revenue: "$143,471", leads: "66", period: "6 months", cpl: "$92", revenuePerLead: "~$2,174", budget: "$1K", featured: false },
-  { industry: "Commercial Tire Repair", revenue: "$264,600", leads: "252", period: "90 days", cpl: "$54", revenuePerLead: "$1,050", budget: "$4.5K", featured: true },
+  { industry: "Roofing Company", revenue: "$229,483", leads: "102", period: "90 days", cpl: "$116", revenuePerLead: "~$2,250", budget: "$3.9K/month budget", featured: true },
+  { industry: "Tree Service Company", revenue: "$303,027", leads: "210", period: "90 days", cpl: "$34", revenuePerLead: "~$1,443", budget: "About $7.1K total spend", featured: true },
+  { industry: "Roofing Company", revenue: "$143,471", leads: "66", period: "6 months", cpl: "$92", revenuePerLead: "~$2,174", budget: "$1K/month budget", featured: false },
+  { industry: "Commercial Tire Repair", revenue: "$264,600", leads: "252", period: "90 days", cpl: "$54", revenuePerLead: "$1,050", budget: "$4.5K/month budget", featured: true },
 ];
 
 export const problems = [
